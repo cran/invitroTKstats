@@ -234,10 +234,10 @@ fup_uc_L3_curated %>%
   theme_vanilla()
 
 ## ----L4 processing, message = FALSE, eval = FALSE-----------------------------
-# fup_uc_L4_curated <- calc_fup_uc(FILENAME = "Fup_UC_vignette",
-#                                  data.in = fup_uc_L2_curated,
-#                                  JAGS.PATH = runjags::findjags()
-#                                  )
+#  fup_uc_L4_curated <- calc_fup_uc(FILENAME = "Fup_UC_vignette",
+#                                   data.in = fup_uc_L2_curated,
+#                                   JAGS.PATH = runjags::findjags()
+#                                   )
 
 ## ----echo = FALSE-------------------------------------------------------------
 fup_uc_L4_curated <- fup_uc_L4

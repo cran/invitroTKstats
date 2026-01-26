@@ -179,36 +179,36 @@ fup_red_L0 %>%
   theme_vanilla()
 
 ## ----eval = FALSE-------------------------------------------------------------
-# # All the samples of an inappropriate sample type
-# excluded <- fup_red_L0 %>%
-#   filter(!Sample.Type %in% c("Plasma", "PBS", "T0", "Plasma.Blank", "NoPlasma.Blank","CC", "Stability", "EC_acceptor", "EC_donor"))
-# 
-# # Exclude based on Sample and DTXSID
-# X <- c(excluded$Sample)
-# names(X) <- paste(excluded$Sample, excluded$DTXSID, sep = "+")
-# Y <- c(excluded$DTXSID)
-# 
-# # Find samples in L1 data frame with matching sample name (X) and DTXSID (Y)
-# matches <- as.data.frame(t(mapply(function(X,Y)
-#   {subset(fup_red_L1_curated, Lab.Sample.Name == X & DTXSID == Y)},
-#   X, Y, USE.NAMES = T)))
-# 
-# matches
-# 
-# # Check that no matches were returned for each sample in `excluded`
-# check <- rep(1, nrow(matches))
-# names(check) <- rownames(matches)
-# for (name in rownames(matches)){
-#   # If no matches were found, each element of check should evaluate to 0
-#   check[name] <- sum(sapply(c(1:ncol(matches)),
-#                             function(X){length(matches[1,X][[1]])}))
-# }
-# 
-# # Verify that each sample in `excluded` had no matches
-# check
-# 
-# # If no matches, should evaluate to 0
-# sum(check)
+#  # All the samples of an inappropriate sample type
+#  excluded <- fup_red_L0 %>%
+#    filter(!Sample.Type %in% c("Plasma", "PBS", "T0", "Plasma.Blank", "NoPlasma.Blank","CC", "Stability", "EC_acceptor", "EC_donor"))
+#  
+#  # Exclude based on Sample and DTXSID
+#  X <- c(excluded$Sample)
+#  names(X) <- paste(excluded$Sample, excluded$DTXSID, sep = "+")
+#  Y <- c(excluded$DTXSID)
+#  
+#  # Find samples in L1 data frame with matching sample name (X) and DTXSID (Y)
+#  matches <- as.data.frame(t(mapply(function(X,Y)
+#    {subset(fup_red_L1_curated, Lab.Sample.Name == X & DTXSID == Y)},
+#    X, Y, USE.NAMES = T)))
+#  
+#  matches
+#  
+#  # Check that no matches were returned for each sample in `excluded`
+#  check <- rep(1, nrow(matches))
+#  names(check) <- rownames(matches)
+#  for (name in rownames(matches)){
+#    # If no matches were found, each element of check should evaluate to 0
+#    check[name] <- sum(sapply(c(1:ncol(matches)),
+#                              function(X){length(matches[1,X][[1]])}))
+#  }
+#  
+#  # Verify that each sample in `excluded` had no matches
+#  check
+#  
+#  # If no matches, should evaluate to 0
+#  sum(check)
 
 ## ----echo = FALSE-------------------------------------------------------------
 fup_red_L1_curated %>% 
@@ -291,10 +291,10 @@ fup_red_L3_curated %>%
   theme_vanilla()
 
 ## ----L4 processing, message = FALSE, eval = FALSE-----------------------------
-# fup_red_L4_curated <- calc_fup_red(FILENAME = "Fup_RED_vignette",
-#                                    data.in = fup_red_L2_curated,
-#                                    JAGS.PATH = runjags::findjags()
-#                                    )
+#  fup_red_L4_curated <- calc_fup_red(FILENAME = "Fup_RED_vignette",
+#                                     data.in = fup_red_L2_curated,
+#                                     JAGS.PATH = runjags::findjags()
+#                                     )
 
 ## ----echo = FALSE-------------------------------------------------------------
 fup_red_L4_curated <- fup_red_L4

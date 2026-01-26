@@ -180,36 +180,36 @@ clint_L0 %>%
   theme_vanilla()
 
 ## ----eval = FALSE-------------------------------------------------------------
-# # All the samples of an inappropriate sample type
-# excluded <- clint_L0 %>%
-#   filter(!Type %in% c("Blank", "Cvst", "Inactive", "CC"))
-# 
-# # Exclude based on Sample and DTXSID
-# X <-  c(excluded$Sample)
-# names(X) <- paste(excluded$Sample, excluded$DTXSID, sep = "+")
-# Y <- c(excluded$DTXSID)
-# 
-# # Find samples in L1 data frame with matching sample name (X) and DTXSID (Y)
-# matches <- as.data.frame(t(mapply(function(X,Y)
-#   {subset(clint_L1_curated, Lab.Sample.Name == X & DTXSID == Y)},
-#        X, Y, USE.NAMES = T)))
-# 
-# matches
-# 
-# # Check that no matches were returned for each sample in `excluded`
-# check <-  rep(1,nrow(matches))
-# names(check) <- rownames(matches)
-# for (name in rownames(matches)) {
-#   # If no matches were found, each element of check should evaluate to 0
-#   check[name] <- sum(sapply(c(1:ncol(matches)),
-#                            function(X) {length(matches[1,X][[1]])}))
-# }
-# 
-# # Verify that each sample in `excluded` had no matches
-# check
-# 
-# # If no matches, should evaluate to 0
-# sum(check)
+#  # All the samples of an inappropriate sample type
+#  excluded <- clint_L0 %>%
+#    filter(!Type %in% c("Blank", "Cvst", "Inactive", "CC"))
+#  
+#  # Exclude based on Sample and DTXSID
+#  X <-  c(excluded$Sample)
+#  names(X) <- paste(excluded$Sample, excluded$DTXSID, sep = "+")
+#  Y <- c(excluded$DTXSID)
+#  
+#  # Find samples in L1 data frame with matching sample name (X) and DTXSID (Y)
+#  matches <- as.data.frame(t(mapply(function(X,Y)
+#    {subset(clint_L1_curated, Lab.Sample.Name == X & DTXSID == Y)},
+#         X, Y, USE.NAMES = T)))
+#  
+#  matches
+#  
+#  # Check that no matches were returned for each sample in `excluded`
+#  check <-  rep(1,nrow(matches))
+#  names(check) <- rownames(matches)
+#  for (name in rownames(matches)) {
+#    # If no matches were found, each element of check should evaluate to 0
+#    check[name] <- sum(sapply(c(1:ncol(matches)),
+#                             function(X) {length(matches[1,X][[1]])}))
+#  }
+#  
+#  # Verify that each sample in `excluded` had no matches
+#  check
+#  
+#  # If no matches, should evaluate to 0
+#  sum(check)
 
 ## ----echo = FALSE, warning = FALSE--------------------------------------------
 clint_L1_curated %>% 
@@ -309,10 +309,10 @@ clint_L3_curated %>%
   theme_vanilla()
 
 ## ----L4 Processing, message= FALSE, eval = FALSE------------------------------
-# clint_L4_curated <- calc_clint(FILENAME = "Clint_vignette",
-#                        data.in = clint_L2_curated,
-#                        JAGS.PATH = runjags::findjags()
-#                        )
+#  clint_L4_curated <- calc_clint(FILENAME = "Clint_vignette",
+#                         data.in = clint_L2_curated,
+#                         JAGS.PATH = runjags::findjags()
+#                         )
 
 ## ----echo = FALSE-------------------------------------------------------------
 clint_L4_curated <- clint_L4
